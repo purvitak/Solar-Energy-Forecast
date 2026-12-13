@@ -74,6 +74,18 @@ flowchart LR
 - **Selection:** blend weights were chosen on 259 ranking days and had to beat the existing forecast on both RMSE and MAE on those days and on 110 later guard days. The weights were then frozen before the test year was scored.
 - **Leakage checks:** tests confirm that operational inputs don't change when forecast-day observations are perturbed.
 
+## Website
+
+A static version of the dashboard for sharing with stakeholders lives in `web/` and is deployed on Vercel. It shows the headline results, a forecast explorer for every test day with an optional PV estimate, and a short description of the method. It has no backend: the final model's forecasts are exported to `web/data/` as JSON.
+
+After re-running the final model, refresh the published data and push:
+
+```bash
+.venv/bin/python scripts/export_web_data.py
+```
+
+Only model outputs and aggregate scores are exported. No observed (Solcast-derived) irradiance is published. To preview locally, run `python -m http.server -d web` and open http://localhost:8000.
+
 ## Dashboard
 
 The Streamlit and Plotly interface reads from a read-only FastAPI backend and serves the final model's 365 saved daily forecasts.
@@ -97,13 +109,15 @@ pipelines/
   multi_nwp/                 ECMWF and ICON forecast download
   nwp_dwt_hybrid/            Final model: NWP-guided DWT-BiLSTM and cloud-regime blend
 dashboard/                   FastAPI backend, Streamlit interface, tests
+web/                         Static website deployed on Vercel (HTML, CSS, JS, exported forecasts)
+scripts/export_web_data.py   Exports saved forecasts and headline results for the website
 tests/                       Shared pipeline and project-layout tests
 run.py                       Verifies the frozen XGBoost–NWP evaluation
 ```
 
 ## Running the code
 
-This repository contains code only. **The datasets, trained models and saved forecasts are not included**, so the dashboard and full pipelines need those local files in `data/` and `results/`.
+This repository contains code plus the exported forecast values the website shows. **The datasets, trained models and full saved results are not included**, so the dashboard and full pipelines need those local files in `data/` and `results/`.
 
 ```bash
 python -m venv .venv
