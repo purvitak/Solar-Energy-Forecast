@@ -76,7 +76,7 @@ flowchart LR
 
 ## Website
 
-A static version of the dashboard for sharing with stakeholders lives in `web/` and is deployed on Vercel. It shows the headline results, a forecast explorer for every test day with an optional PV estimate, and a short description of the method. It has no backend: the final model's forecasts are exported to `web/data/` as JSON.
+A static version of the dashboard for sharing with stakeholders lives in `web/` and is deployed on Vercel. It is the same dashboard as the Streamlit app (day, hour and 10-minute views, PV estimates, interval inspector, CSV export), rebuilt as plain HTML, CSS and JavaScript. It has no backend: the final model's forecasts are exported to `web/data/` as JSON.
 
 After re-running the final model, refresh the published data and push:
 
@@ -84,7 +84,7 @@ After re-running the final model, refresh the published data and push:
 .venv/bin/python scripts/export_web_data.py
 ```
 
-Only model outputs and aggregate scores are exported. No observed (Solcast-derived) irradiance is published. To preview locally, run `python -m http.server -d web` and open http://localhost:8000.
+Only model outputs are exported. No observed (Solcast-derived) irradiance is published. To preview locally, run `python -m http.server -d web` and open http://localhost:8000.
 
 ## Dashboard
 
